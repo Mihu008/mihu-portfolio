@@ -117,12 +117,12 @@ const ContactModal3D = ({ isOpen, onClose }) => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono mb-2 shadow-[0_0_12px_rgba(34,211,238,0.2)]">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
-              <span>COMMUNICATION BEACON // UPLINK</span>
+              <span>DIRECT MESSAGE // CONTACT</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Establish{" "}
+              Get{" "}
               <span className="bg-gradient-to-r from-white via-cyan-100 to-blue-300 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(34,211,238,0.3)]">
-                Transmission
+                In Touch
               </span>
             </h2>
           </div>
@@ -141,51 +141,51 @@ const ContactModal3D = ({ isOpen, onClose }) => {
         {isSent ? (
           <div className="relative z-10 py-12 flex flex-col items-center justify-center text-center">
             <FiCheckCircle className="w-14 h-14 text-cyan-400 mb-4 animate-bounce shadow-[0_0_20px_rgba(34,211,238,0.5)]" />
-            <h3 className="text-xl font-bold text-white mb-2 font-mono">TRANSMISSION DISPATCHED</h3>
+            <h3 className="text-xl font-bold text-white mb-2 font-mono">MESSAGE SENT</h3>
             <p className="text-cyan-200/90 text-xs sm:text-sm font-mono leading-relaxed">
-              Signal acknowledged by sector MIHIR-01. Response frequency will open shortly!
+              Thanks for reaching out! I&apos;ll review your message and get back to you shortly.
             </p>
           </div>
         ) : (
           <form ref={formRef} onSubmit={sendEmail} className="relative z-10 space-y-4">
             <div>
               <label htmlFor="modal-name" className="block text-xs font-mono text-cyan-300/90 mb-1.5 tracking-wider">
-                CALLSIGN // YOUR NAME
+                YOUR NAME
               </label>
               <input
                 type="text"
                 name="user_name"
                 id="modal-name"
                 required
-                placeholder="Commander / Explorer Name"
+                placeholder="Your Name"
                 className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-cyan-500/25 text-gray-100 placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 transition-all duration-300 font-mono text-sm shadow-inner"
               />
             </div>
 
             <div>
               <label htmlFor="modal-email" className="block text-xs font-mono text-cyan-300/90 mb-1.5 tracking-wider">
-                COMM-CHANNEL // YOUR EMAIL
+                YOUR EMAIL
               </label>
               <input
                 type="email"
                 name="user_email"
                 id="modal-email"
                 required
-                placeholder="frequency@domain.com"
+                placeholder="you@company.com"
                 className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-cyan-500/25 text-gray-100 placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 transition-all duration-300 font-mono text-sm shadow-inner"
               />
             </div>
 
             <div>
               <label htmlFor="modal-message" className="block text-xs font-mono text-cyan-300/90 mb-1.5 tracking-wider">
-                TRANSMISSION PAYLOAD // MESSAGE
+                MESSAGE
               </label>
               <textarea
                 name="message"
                 id="modal-message"
                 required
                 rows="4"
-                placeholder="Initiate communication, project collaboration, or inquiry..."
+                placeholder="Share a role, project collaboration, or inquiry..."
                 className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-cyan-500/25 text-gray-100 placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 transition-all duration-300 font-mono text-sm resize-none shadow-inner"
               />
             </div>
@@ -196,11 +196,11 @@ const ContactModal3D = ({ isOpen, onClose }) => {
               className="w-full mt-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-cyan-500 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold font-mono text-xs sm:text-sm tracking-wider transition-all duration-300 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:shadow-[0_0_35px_rgba(34,211,238,0.6)] active:scale-[0.99] flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
-                <span>DISPATCHING TRANSMISSION...</span>
+                <span>SENDING MESSAGE...</span>
               ) : (
                 <>
                   <FiSend className="w-4 h-4" />
-                  <span>[ DISPATCH TRANSMISSION // UPLINK ]</span>
+                  <span>SEND MESSAGE</span>
                 </>
               )}
             </button>

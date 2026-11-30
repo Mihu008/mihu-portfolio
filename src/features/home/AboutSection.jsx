@@ -1,5 +1,5 @@
 import { FiDownload } from "react-icons/fi";
-import { FaLinkedinIn, FaXTwitter, FaInstagram } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaInstagram } from "react-icons/fa6";
 import Reveal from "../../components/Reveal";
 import Me from "../../assets/optimized/Me.webp";
 
@@ -20,7 +20,7 @@ const AboutSection = () => {
             {/* Classification Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono mb-6 shadow-[0_0_12px_rgba(34,211,238,0.15)]">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              <span>PLANETARY PROFILE // MIHIR-01</span>
+              <span>ABOUT // ENGINEERING PROFILE</span>
             </div>
 
             {/* Heading */}
@@ -35,15 +35,15 @@ const AboutSection = () => {
             <div className="w-full grid grid-cols-2 gap-3 mb-6 p-3 rounded-2xl bg-cyan-500/5 border border-cyan-500/15 text-[11px] font-mono text-cyan-300/90">
               <div>
                 <span className="text-gray-400 block text-[10px]">
-                  CLASSIFICATION:
+                  SPECIALIZATION:
                 </span>
-                <span>Full-Stack Engineering System</span>
+                <span>Full-Stack, Backend &amp; AI Systems</span>
               </div>
               <div>
                 <span className="text-gray-400 block text-[10px]">
                   CURRENT STATUS:
                 </span>
-                <span className="text-cyan-300">Exploring</span>
+                <span className="text-cyan-300">Open to Full-Time Roles (Immediate)</span>
               </div>
             </div>
 
@@ -75,7 +75,7 @@ const AboutSection = () => {
               className="inline-flex items-center justify-between bg-slate-900/90 hover:bg-slate-800 text-cyan-200 hover:text-white font-mono text-xs sm:text-sm font-semibold transition-all duration-300 border border-cyan-500/30 hover:border-cyan-400/60 rounded-xl overflow-hidden mb-8 group shadow-[0_0_20px_rgba(34,211,238,0.15)] hover:shadow-[0_0_30px_rgba(34,211,238,0.3)] hover:-translate-y-0.5"
             >
               <span className="px-6 py-3.5 tracking-wider">
-                [ ACCESS DOSSIER // TECHNICAL CV ]
+                Download Technical CV (PDF)
               </span>
               <span className="bg-cyan-500/20 p-3.5 border-l border-cyan-500/30 flex items-center justify-center group-hover:bg-cyan-500/40 transition-colors">
                 <FiDownload className="w-4 h-4 text-cyan-300" />
@@ -86,7 +86,7 @@ const AboutSection = () => {
             <div className="w-full pt-6 border-t border-cyan-500/20">
               <div className="flex items-center justify-between mb-4">
                 <p className="text-cyan-300/80 font-mono text-xs tracking-wider uppercase">
-                  // MISSION LOGS & ORBITAL DEPLOYMENTS
+                  // EXPERIENCE &amp; PRODUCTION ROLES
                 </p>
                 <span className="text-[10px] font-mono text-cyan-400/60">
                   VERIFIED RECORDS
@@ -100,25 +100,25 @@ const AboutSection = () => {
                       Full-Stack Developer
                     </span>
                     <span className="text-gray-400 text-xs">
-                      Botivate Services LLP · Production Systems
+                      Botivate Services LLP · Raipur
                     </span>
                   </div>
                   <span className="text-cyan-300 font-semibold text-xs px-2 py-1 rounded bg-cyan-500/10 w-fit">
-                    2026.07 - 2026.10
+                    Jul 2026 – Oct 2026
                   </span>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-900/60 border border-cyan-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:border-cyan-400/30 transition-colors">
                   <div>
                     <span className="text-white font-bold block">
-                      Full-Stack Developer Intern
+                      Backend Developer Intern
                     </span>
                     <span className="text-gray-400 text-xs">
-                      Botivate Services LLP · Architecture & APIs
+                      Botivate Services LLP · Raipur
                     </span>
                   </div>
                   <span className="text-cyan-300/80 font-semibold text-xs px-2 py-1 rounded bg-cyan-500/10 w-fit">
-                    2026.02 - 2026.06
+                    Feb 2026 – Jun 2026
                   </span>
                 </div>
               </div>
@@ -135,10 +135,10 @@ const AboutSection = () => {
           <div className="w-full flex flex-col backdrop-blur-xl bg-slate-950/50 border border-cyan-500/30 rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(5,8,22,0.8),inset_0_0_20px_rgba(34,211,238,0.05)]">
             {/* Viewport HUD Header */}
             <div className="bg-slate-950/90 px-5 py-3 flex justify-between items-center border-b border-cyan-500/20 text-[10px] font-mono text-cyan-400/80">
-              <span>VIEWPORT // BIOMETRIC SENSOR</span>
+              <span>PROFILE // MIHIR SINGH NETAM</span>
               <span className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                <span>ACTIVE SCAN</span>
+                <span>VERIFIED</span>
               </span>
             </div>
 
@@ -166,29 +166,34 @@ const AboutSection = () => {
             {/* Uplink Channels Footer */}
             <div className="bg-slate-950/95 p-5 flex justify-between items-center border-t border-cyan-500/20">
               <span className="text-cyan-300/80 font-mono text-xs tracking-widest uppercase">
-                // UPLINK FREQUENCIES:
+                // CONNECT:
               </span>
               <div className="flex gap-3">
                 <a
+                  href="https://github.com/Mihu008/Mihu008"
+                  className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 hover:text-white hover:border-cyan-300 hover:bg-cyan-500/25 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all duration-300"
+                  title="GitHub Profile"
+                  aria-label="GitHub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaGithub className="w-3.5 h-3.5" />
+                </a>
+                <a
                   href="https://linkedin.com/in/mihirnetam-08m"
                   className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 hover:text-white hover:border-cyan-300 hover:bg-cyan-500/25 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all duration-300"
-                  title="LinkedIn Frequency"
+                  title="LinkedIn Profile"
+                  aria-label="LinkedIn"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <FaLinkedinIn className="w-3.5 h-3.5" />
                 </a>
                 <a
-                  href="#"
-                  className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 hover:text-white hover:border-cyan-300 hover:bg-cyan-500/25 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all duration-300"
-                  title="Sub-Space Comms (Twitter)"
-                >
-                  <FaXTwitter className="w-3.5 h-3.5" />
-                </a>
-                <a
                   href="https://instagram.com/mihu_singh.07?igsh=bjhndjl4bHB2MTVx"
                   className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 hover:text-white hover:border-cyan-300 hover:bg-cyan-500/25 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all duration-300"
-                  title="Visual Log (Instagram)"
+                  title="Instagram"
+                  aria-label="Instagram"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

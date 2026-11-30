@@ -2,10 +2,9 @@ import { useState, useEffect } from "react";
 import { useNavScroll } from "../../hooks/useNavScroll";
 
 const TITLES = [
-  "Full Stack Developer · Backend Architect",
-  "AI Systems Builder · Backend Engineer",
-  "Backend Developer · Automation & API Systems",
-  "Frontend Developer · UI/UX Designer"
+  "Full-Stack Developer · Java & React",
+  "Backend & API Systems Engineer",
+  "AI Agent & Automation Builder"
 ];
 
 const HeroSection = () => {
@@ -59,17 +58,17 @@ const HeroSection = () => {
           <div className="w-full flex items-center justify-between pb-4 mb-6 border-b border-cyan-500/15 text-[11px] font-mono text-cyan-400/80">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
-              <span className="tracking-widest uppercase">COMMAND CENTER // SECTOR: 08-M</span>
+              <span className="tracking-widest uppercase">PORTFOLIO // FULL-STACK & AI SYSTEMS</span>
             </div>
             <span className="hidden sm:inline-block tracking-wider text-gray-400/80">
-              COORDS: 21.09°N · 81.03°E
+              OPEN TO ROLES · REMOTE / RELOCATION
             </span>
           </div>
 
           {/* Status Capsule */}
           <div className="hero-fade-up hero-delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono mb-6 shadow-[0_0_15px_rgba(34,211,238,0.15)]">
             <span className="text-cyan-400 font-bold">●</span>
-            <span>SYSTEM STATUS: ONLINE // FULL-STACK ARCHITECT</span>
+            <span>AVAILABLE FOR FULL-STACK, BACKEND & AI ENGINEER ROLES</span>
           </div>
 
           {/* Name Header */}
@@ -86,12 +85,12 @@ const HeroSection = () => {
           </h2>
 
           {/* Mission Briefing Paragraphs */}
-          <div className="hero-fade-up hero-delay-2 font-mono max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed text-gray-300/90 flex flex-col gap-4 mb-8">
+          <div className="hero-fade-up hero-delay-2 font-sans max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed text-gray-300/90 flex flex-col gap-4 mb-8">
             <p>
-              I engineer scalable web architectures, automation pipelines, and autonomous AI agent platforms — designing tool-calling systems, orchestration layers, distributed task routing, and contextual memory management.
+              I build production full-stack web applications, low-latency REST/event-driven APIs, and AI agent platforms using Java, Spring Boot, React, Next.js, Node.js, and PostgreSQL.
             </p>
             <p className="text-gray-400 text-xs sm:text-sm">
-              Architecting with precision: low-latency REST/event-driven backends, clean component systems, and resilient production infrastructure.
+              Experienced in shipping modular ERP/CRM systems, RAG &amp; tool-calling workflows, and containerized cloud deployments.
             </p>
           </div>
 
@@ -104,7 +103,7 @@ const HeroSection = () => {
               onFocus={() => prefetchOnHover("project")}
               className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold font-mono text-xs sm:text-sm tracking-wider transition-all duration-300 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:shadow-[0_0_35px_rgba(34,211,238,0.6)] hover:-translate-y-0.5"
             >
-              [ EXPLORE UNIVERSE ]
+              View Projects
             </a>
             <a
               href="#contact"
@@ -113,15 +112,15 @@ const HeroSection = () => {
               onFocus={() => prefetchOnHover("contact")}
               className="px-7 py-3.5 rounded-xl bg-slate-950/80 hover:bg-slate-900/90 border border-cyan-400/40 hover:border-cyan-300 text-cyan-200 font-bold font-mono text-xs sm:text-sm tracking-wider transition-all duration-300 backdrop-blur-md hover:shadow-[0_0_20px_rgba(34,211,238,0.25)] hover:-translate-y-0.5"
             >
-              [ ESTABLISH CONTACT ]
+              Contact Me
             </a>
           </div>
 
           {/* Bottom telemetry indicators */}
           <div className="w-full flex items-center justify-between pt-6 mt-8 border-t border-cyan-500/15 text-[10px] font-mono text-cyan-400/60">
-            <span>INTERFACE // HUD-V2.6</span>
-            <span className="animate-pulse text-cyan-300">TELEMETRY SYNCHRONIZED</span>
-            <span>VELOCITY // 7.8 KM/S</span>
+            <span>JAVA · REACT · NODE · POSTGRES</span>
+            <span className="animate-pulse text-cyan-300">READY TO SHIP</span>
+            <span>B.TECH CSE · PG-DAC</span>
           </div>
 
         </div>

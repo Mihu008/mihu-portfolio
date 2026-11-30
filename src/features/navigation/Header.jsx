@@ -8,9 +8,9 @@ const INSTAGRAM_URL = "https://instagram.com/mihu_singh.07?igsh=bjhndjl4bHB2MTVx
 const NAV_MAPPING = [
   { id: "home", label: "01 // HOME", name: "Home" },
   { id: "about", label: "02 // ABOUT", name: "About" },
-  { id: "project", label: "03 // MISSIONS", name: "Missions" },
-  { id: "certificates", label: "04 // ARCHIVES", name: "Archives" },
-  { id: "contact", label: "05 // TRANSMISSION", name: "Transmission" },
+  { id: "project", label: "03 // PROJECTS", name: "Projects" },
+  { id: "certificates", label: "04 // CREDENTIALS", name: "Credentials" },
+  { id: "contact", label: "05 // CONTACT", name: "Contact" },
 ];
 
 const Header = () => {
@@ -70,7 +70,7 @@ const Header = () => {
         </nav>
 
         {/* Telemetry Status & Social Uplinks */}
-        <div className="md:flex hidden items-center space-x-4 header-animate-in header-delay-social">
+        <div className="lg:flex hidden items-center space-x-4 header-animate-in header-delay-social">
           <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-[11px] font-mono text-cyan-300 mr-2">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
             <span>SYS.ONLINE</span>
@@ -111,12 +111,12 @@ const Header = () => {
             onClick={openContactForm}
             className="header-animate-in header-delay-cta ml-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/40 text-cyan-200 font-bold font-mono text-xs tracking-wider hover:bg-cyan-500/30 hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300"
           >
-            INITIATE UPLINK
+            HIRE / CONTACT
           </button>
         </div>
 
-        {/* Mobile Toggle Button */}
-        <div className="md:hidden flex items-center">
+        {/* Mobile & Tablet Toggle Button */}
+        <div className="lg:hidden flex items-center">
           <button
             type="button"
             onClick={toggleMenu}
@@ -129,9 +129,9 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation Console Drawer */}
+      {/* Mobile & Tablet Navigation Console Drawer */}
       <div
-        className="mobile-nav-panel md:hidden backdrop-blur-2xl bg-slate-950/95 border-b border-cyan-500/25 px-6 py-6 space-y-6"
+        className="mobile-nav-panel lg:hidden backdrop-blur-2xl bg-slate-950/95 border-b border-cyan-500/25 px-6 py-6 space-y-6"
         data-open={isOpen}
       >
         <div className="flex items-center justify-between pb-3 border-b border-cyan-500/15">
@@ -172,12 +172,12 @@ const Header = () => {
           <button
             type="button"
             onClick={() => {
-              toggleMenu();
+              setIsOpen(false);
               openContactForm();
             }}
             className="block w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600/30 to-blue-600/30 border border-cyan-400/40 font-bold font-mono text-xs tracking-wider text-cyan-200 text-center"
           >
-            ESTABLISH TRANSMISSION
+            GET IN TOUCH
           </button>
         </div>
       </div>

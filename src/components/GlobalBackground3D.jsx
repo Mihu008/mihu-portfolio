@@ -105,13 +105,20 @@ function ScrollSceneRig({ isMobile }) {
 
   return (
     <group ref={rigGroupRef}>
-      <NeuralSphere isMobile={isMobile} radius={isMobile ? 1.7 : 2.3} />
+      <NeuralSphere
+        isMobile={isMobile}
+        radius={isMobile ? 1.7 : 2.3}
+        nodeCount={isMobile ? 140 : 180}
+      />
     </group>
   );
 }
 
 export default function GlobalBackground3D() {
   const [isMobile, setIsMobile] = useState(false);
+  const [isTabVisible, setIsTabVisible] = useState(
+    typeof document !== "undefined" ? !document.hidden : true
+  );
 
   useEffect(() => {
     if (!shouldEnable3D()) return;
@@ -120,9 +127,17 @@ export default function GlobalBackground3D() {
       setIsMobile(window.innerWidth < 768);
     };
 
+    const handleVisibilityChange = () => {
+      setIsTabVisible(!document.hidden);
+    };
+
     checkMobile();
     window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, []);
 
   if (!shouldEnable3D()) return null;
@@ -138,8 +153,9 @@ export default function GlobalBackground3D() {
       {/* Fullscreen 3D Canvas */}
       <Suspense fallback={null}>
         <Canvas
+          frameloop={isTabVisible ? "always" : "never"}
           camera={{ position: [0, 0, 7.2], fov: 45 }}
-          dpr={[1, 2]}
+          dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           className="w-full h-full relative z-10"
         >
@@ -150,13 +166,13 @@ export default function GlobalBackground3D() {
           <pointLight position={[6, -4, 6]} intensity={1.2} color="#22d3ee" />
 
           {/* Layer 1: Far Space Stars */}
-          <FarSpaceStars count={isMobile ? 600 : 1200} />
+          <FarSpaceStars count={isMobile ? 350 : 1200} />
 
           {/* Layer 2: Mid-Space Scroll Rig (Celestial Entity) */}
           <ScrollSceneRig isMobile={isMobile} />
 
           {/* Layer 3: Foreground Interactive Star Dust */}
-          <Particles count={isMobile ? 100 : 220} />
+          <Particles count={isMobile ? 60 : 220} />
         </Canvas>
       </Suspense>
     </div>

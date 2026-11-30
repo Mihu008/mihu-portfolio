@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useTexture, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
@@ -789,7 +789,7 @@ function DeepSpaceScene({ mousePosRef, isHovered }) {
 }
 
 /* ─── Main InitialLoader3D Component ─────────────────────────── */
-export default function InitialLoader3D() {
+export default function InitialLoader3D({ onComplete }) {
   const [isLoading, setIsLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -805,8 +805,27 @@ export default function InitialLoader3D() {
   const diamondStarRef = useRef();
 
   const mousePosRef = useRef({ x: 0, y: 0 });
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   // Progress Counter and Entrance/Exit Animation
+  const dismissLoader = useCallback(() => {
+    gsap.killTweensOf(loaderRef.current);
+    gsap.killTweensOf(hudWrapperRef.current);
+    setIsLoading(false);
+    onCompleteRef.current?.();
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        dismissLoader();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [dismissLoader]);
+
   useEffect(() => {
     const tl = gsap.timeline();
 
@@ -818,37 +837,25 @@ export default function InitialLoader3D() {
     gsap.set(diamondStarRef.current, { opacity: 0, scale: 0.4 });
 
     // Entrance sequence
-    tl.to(loaderRef.current, { opacity: 1, duration: 0.5, ease: "power1.out" })
-      .to(titleRef.current, { opacity: 1, y: 0, letterSpacing: "0.26em", duration: 0.9, ease: "power3.out" }, "-=0.2")
-      .to(subtitleRef.current, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.5")
-      .to(trackRef.current, { scaleX: 1, opacity: 1, duration: 0.7, ease: "power2.inOut" }, "-=0.4")
-      .to(percentRef.current, { opacity: 1, duration: 0.4 }, "-=0.3")
-      .to(diamondStarRef.current, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, "-=0.3");
+    tl.to(loaderRef.current, { opacity: 1, duration: 0.25, ease: "power1.out" })
+      .to(titleRef.current, { opacity: 1, y: 0, letterSpacing: "0.26em", duration: 0.45, ease: "power3.out" }, "-=0.15")
+      .to(subtitleRef.current, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, "-=0.3")
+      .to(trackRef.current, { scaleX: 1, opacity: 1, duration: 0.35, ease: "power2.inOut" }, "-=0.25")
+      .to(percentRef.current, { opacity: 1, duration: 0.25 }, "-=0.2")
+      .to(diamondStarRef.current, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, "-=0.2");
 
-    // Progress counter 0 to 100 with Spacecraft Boot Narrative
+    // Progress counter 0 to 100
     const progressVal = { val: 0 };
-    gsap.to(progressVal, {
+    const progressTween = gsap.to(progressVal, {
       val: 100,
-      duration: 3.0,
-      ease: "power2.inOut",
+      duration: 0.9,
+      ease: "power2.out",
       onUpdate: () => {
         const p = Math.round(progressVal.val);
         setProgress(p);
 
         if (subtitleRef.current) {
-          if (p < 20) {
-            subtitleRef.current.innerText = "INITIALIZING NAVIGATION SYSTEMS...";
-          } else if (p < 42) {
-            subtitleRef.current.innerText = "ESTABLISHING NEURAL CONNECTION...";
-          } else if (p < 65) {
-            subtitleRef.current.innerText = "CALIBRATING SPATIAL COORDINATES...";
-          } else if (p < 88) {
-            subtitleRef.current.innerText = "SYNCHRONIZING STAR MAP...";
-          } else if (p < 99) {
-            subtitleRef.current.innerText = "DEVELOPER UNIVERSE DETECTED...";
-          } else {
-            subtitleRef.current.innerText = "ENTERING MIHIR'S UNIVERSE";
-          }
+          subtitleRef.current.innerText = p < 95 ? "LOADING PORTFOLIO..." : "READY";
         }
 
         if (energyFillRef.current) {
@@ -859,37 +866,36 @@ export default function InitialLoader3D() {
         }
       },
       onComplete: () => {
-        // Spacecraft Forward Hyperspace Transition into Command Center
         const exitTl = gsap.timeline({
-          onComplete: () => setIsLoading(false),
+          onComplete: () => dismissLoader(),
         });
 
         exitTl
           .to(hudWrapperRef.current, {
-            y: -35,
+            y: -20,
             opacity: 0,
-            scale: 0.95,
-            duration: 0.45,
+            scale: 0.97,
+            duration: 0.2,
             ease: "power2.in",
           })
           .to(
             loaderRef.current,
             {
               opacity: 0,
-              scale: 1.18,
-              filter: "blur(18px)",
-              duration: 0.85,
-              ease: "power3.inOut",
+              scale: 1.06,
+              duration: 0.35,
+              ease: "power2.inOut",
             },
-            "-=0.25"
+            "-=0.15"
           );
       },
     });
 
     return () => {
       tl.kill();
+      progressTween.kill();
     };
-  }, []);
+  }, [dismissLoader]);
 
   // Mouse Parallax Driver
   const handleMouseMove = (e) => {
@@ -1011,7 +1017,7 @@ export default function InitialLoader3D() {
           MIHIR SINGH NETAM
         </h1>
 
-        {/* Subtitle: 'INITIALIZING SYSTEM ARCHITECTURE...' */}
+        {/* Subtitle: 'LOADING PORTFOLIO...' */}
         <p
           ref={subtitleRef}
           style={{
@@ -1026,7 +1032,7 @@ export default function InitialLoader3D() {
             animation: "subtlePulse 2.2s ease-in-out infinite",
           }}
         >
-          INITIALIZING SYSTEM ARCHITECTURE...
+          LOADING PORTFOLIO...
         </p>
 
         {/* Sophisticated Flowing Neon-Energy Loading Bar */}
@@ -1127,23 +1133,50 @@ export default function InitialLoader3D() {
         </div>
       </div>
 
-      {/* Four-Point Diamond Star Accent (Bottom Right, matching concept) */}
+      {/* Four-Point Diamond Star Accent */}
       <div
         ref={diamondStarRef}
         style={{
           position: "absolute",
-          bottom: "48px",
-          right: "72px",
+          bottom: "74px",
+          right: "36px",
           pointerEvents: "none",
           zIndex: 20,
           color: "rgba(147, 197, 253, 0.65)",
-          fontSize: "24px",
+          fontSize: "20px",
           filter: "drop-shadow(0 0 10px rgba(56, 189, 248, 0.8))",
           animation: "diamondGlow 3s ease-in-out infinite",
         }}
       >
         ✦
       </div>
+
+      {/* Skip Boot Screen Button */}
+      <button
+        type="button"
+        onClick={dismissLoader}
+        aria-label="Skip loading screen"
+        style={{
+          position: "absolute",
+          bottom: "24px",
+          right: "24px",
+          zIndex: 30,
+          padding: "8px 16px",
+          borderRadius: "10px",
+          background: "rgba(3, 10, 28, 0.75)",
+          border: "1px solid rgba(56, 189, 248, 0.4)",
+          color: "#bae6fd",
+          fontFamily: "'Courier New', Courier, monospace",
+          fontSize: "12px",
+          fontWeight: 700,
+          letterSpacing: "0.14em",
+          textTransform: "uppercase",
+          cursor: "pointer",
+          backdropFilter: "blur(8px)",
+        }}
+      >
+        Skip
+      </button>
 
       {/* Global Embedded Styles */}
       <style>{`

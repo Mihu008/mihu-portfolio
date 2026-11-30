@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const OFFSET = {
-  up: "translateY(32px)",
-  down: "translateY(-32px)",
-  left: "translateX(-32px)",
-  right: "translateX(32px)",
+  up: "translateY(18px)",
+  down: "translateY(-18px)",
+  left: "translateX(-18px)",
+  right: "translateX(18px)",
   none: "none",
 };
 
@@ -13,7 +13,7 @@ export default function Reveal({
   className = "",
   direction = "up",
   delay = 0,
-  duration = 700,
+  duration = 450,
 }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
